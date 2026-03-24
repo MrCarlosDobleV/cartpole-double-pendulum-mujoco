@@ -1,0 +1,111 @@
+<mujoco model="cart_pole">
+
+  <compiler angle="degree" coordinate="local"/>
+  <option gravity="0 0 -9.81" timestep="0.002"/>
+
+  <visual>
+    <global azimuth="-90"/>
+  </visual>
+
+  <asset>
+    <!-- Sky background -->
+    <texture name="skybox" type="skybox" builtin="gradient"
+             rgb1="0.6 0.8 1"
+             rgb2="0.1 0.3 0.6"
+             width="512" height="512"/>
+
+    <!-- Floor texture -->
+    <texture name="floor_tex" type="2d" builtin="checker"
+             rgb1="0.9 0.9 0.9"
+             rgb2="0.7 0.7 0.7"
+             width="300" height="300"/>
+
+    <material name="floor_mat" texture="floor_tex" texrepeat="5 5" reflectance="0"/>
+  </asset>
+
+  <worldbody>
+
+    <!-- Light -->
+    <light name="sun" pos="0 -4 4" dir="0 1 -1" diffuse="1 1 1" specular="0.2 0.2 0.2"/>
+
+    <!-- Fixed camera for rgb_array -->
+    <camera name="track_cam"
+            pos="0 -4 20"
+            quat="0.5 0.5 0.5 0.5"/>
+
+    <!-- Floor -->
+    <geom name="floor"
+          type="plane"
+          pos="0 0 -3"
+          size="10 10 0.1"
+          material="floor_mat"/>
+
+    <!-- Rail -->
+    <geom name="rail"
+          type="capsule"
+          fromto="-2.5 0 0 2.5 0 0"
+          size="0.02"
+          rgba="0.3 0.3 0.6 1"/>
+
+    <!-- Cart -->
+    <body name="cart" pos="0 0 0">
+
+      <!-- Prismatic joint -->
+      <joint name="cart_slide" type="slide" axis="1 0 0" range="-2 2"/>
+
+      <!-- Cart body -->
+      <geom name="cart_geom"
+            type="box"
+            size="0.1 0.1 0.05"
+            rgba="0.2 0.6 0.8 1"
+            mass="1"/>
+
+      <!-- First pole -->
+      <body name="pole" pos="0 0.12 0">
+
+        <!-- First hinge joint -->
+        <joint name="pole_hinge"
+               type="hinge"
+               axis="0 1 0"
+               damping="0.01"/>
+
+        <!-- First pole geometry -->
+        <geom name="pole_geom"
+              type="capsule"
+              fromto="0 0 0 0 0 -1"
+              size="0.02"
+              rgba="0.8 0.2 0.2 1"
+              mass="0.1"/>
+
+        <!-- Second pole attached to the tip of the first -->
+        <body name="pole2" pos="0 0.04 -1">
+
+          <!-- Second hinge joint -->
+          <joint name="pole2_hinge"
+                 type="hinge"
+                 axis="0 1 0"
+                 damping="0.01"/>
+
+          <!-- Second pole geometry -->
+          <geom name="pole2_geom"
+                type="capsule"
+                fromto="0 0 0 0 0 -1"
+                size="0.02"
+                rgba="0.2 0.8 0.2 1"
+                mass="0.1"/>
+
+        </body>
+
+      </body>
+
+    </body>
+
+  </worldbody>
+
+  <!-- Actuator to move the cart -->
+  <actuator>
+    <motor joint="cart_slide" ctrlrange="-150 150" gear="130"/>
+  </actuator>
+
+</mujoco>
+

@@ -1,0 +1,45 @@
+# =========================
+# Python
+# =========================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# =========================
+# Virtual environments
+# =========================
+venv/
+.venv/
+env/
+
+# OS / Editor
+# =========================
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# =========================
+# Training artifacts
+# =========================
+**/checkpoints_sac/
+**/checkpoints_double_sac/
+**/sac_logs/
+**/sac_double_logs/
+
+# =========================
+# Media (generated)
+# =========================
+*.mp4
+*.gif
+
+# =========================
+# Model files
+# =========================
+# Ignore all zip models by default
+*.zip
+
+# Allow ONLY final models
+!double_pendulum/sac_cartpole_double_swingup_final.zip
+!pendulum/sac_cartpole_swingup_1st_training.zip
